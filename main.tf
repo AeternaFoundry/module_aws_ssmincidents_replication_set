@@ -19,5 +19,14 @@ resource "aws_ssmincidents_replication_set" "ssmincidents_replication_sets" {
       name        = regions.value.name
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
